@@ -20,6 +20,13 @@ yarn-error.log
 .settings/
 *.sublime-workspace
 
+# capture d'écran 
+/screenshots
+
+# Deployment
+/deploy-to-github.ps1
+/deploy-to-github.sh
+
 # Visual Studio Code
 .vscode/*
 !.vscode/settings.json
@@ -42,3 +49,10 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# IA files
+/.claude
+/.cursor
+/.github
+/.vscode
+/.gitignore

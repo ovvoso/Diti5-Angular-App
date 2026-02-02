@@ -1,0 +1,224 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-lg">
+        <div class="card-header bg-gradient text-white text-center py-4" 
+             style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+          <div class="mb-2">
+            <i class="bi bi-person-plus-fill display-4"></i>
+          </div>
+          <h3 class="mb-1">Nouveau Utilisateur</h3>
+          <p class="mb-0 opacity-75">Créez un nouveau compte utilisateur</p>
+        </div>
+
+        <div class="card-body p-4">
+          <!-- Message d'erreur -->
+          <div *ngIf="error" class="alert alert-danger d-flex align-items-center mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            {{ error }}
+          </div>
+
+          <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+            <!-- Informations personnelles -->
+            <div class="card mb-4">
+              <div class="card-header bg-light">
+                <h6 class="mb-0 text-primary">
+                  <i class="bi bi-person-fill me-2"></i>Informations personnelles
+                </h6>
+              </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <!-- Titre -->
+                  <div class="col-md-6">
+                    <label for="title" class="form-label fw-bold">
+                      <i class="bi bi-person-circle me-1"></i>Titre *
+                    </label>
+                    <input 
+                      type="text" 
+                      class="form-control form-control-lg" 
+                      id="title"
+                      formControlName="title"
+                      [class.is-invalid]="submitted && f['title'].errors"
+                      placeholder="Mr, Mme, Dr...">
+                    <div *ngIf="submitted && f['title'].errors" class="invalid-feedback">
+                      <i class="bi bi-exclamation-circle me-1"></i>Le titre est requis
+                    </div>
+                  </div>
+
+                  <!-- Prénom -->
+                  <div class="col-md-6">
+                    <label for="firstName" class="form-label fw-bold">
+                      <i class="bi bi-person me-1"></i>Prénom *
+                    </label>
+                    <input 
+                      type="text" 
+                      class="form-control form-control-lg" 
+                      id="firstName"
+                      formControlName="firstName"
+                      [class.is-invalid]="submitted && f['firstName'].errors"
+                      placeholder="Jean">
+                    <div *ngIf="submitted && f['firstName'].errors" class="invalid-feedback">
+                      <i class="bi bi-exclamation-circle me-1"></i>Le prénom est requis
+                    </div>
+                  </div>
+
+                  <!-- Nom -->
+                  <div class="col-12">
+                    <label for="lastName" class="form-label fw-bold">
+                      <i class="bi bi-person-badge me-1"></i>Nom de famille *
+                    </label>
+                    <input 
+                      type="text" 
+                      class="form-control form-control-lg" 
+                      id="lastName"
+                      formControlName="lastName"
+                      [class.is-invalid]="submitted && f['lastName'].errors"
+                      placeholder="Dupont">
+                    <div *ngIf="submitted && f['lastName'].errors" class="invalid-feedback">
+                      <i class="bi bi-exclamation-circle me-1"></i>Le nom est requis
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Informations de contact -->
+            <div class="card mb-4">
+              <div class="card-header bg-light">
+                <h6 class="mb-0 text-success">
+                  <i class="bi bi-envelope-fill me-2"></i>Contact et Accès
+                </h6>
+              </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <!-- Email -->
+                  <div class="col-md-8">
+                    <label for="email" class="form-label fw-bold">
+                      <i class="bi bi-envelope me-1"></i>Adresse Email *
+                    </label>
+                    <input 
+                      type="email" 
+                      class="form-control form-control-lg" 
+                      id="email"
+                      formControlName="email"
+                      [class.is-invalid]="submitted && f['email'].errors"
+                      placeholder="exemple@email.com">
+                    <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                      <span *ngIf="f['email'].errors['required']">
+                        <i class="bi bi-exclamation-circle me-1"></i>L'email est requis
+                      </span>
+                      <span *ngIf="f['email'].errors['email']">
+                        <i class="bi bi-exclamation-circle me-1"></i>Format d'email invalide
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Rôle -->
+                  <div class="col-md-4">
+                    <label for="role" class="form-label fw-bold">
+                      <i class="bi bi-shield-check me-1"></i>Niveau d'accès *
+                    </label>
+                    <select 
+                      class="form-select form-select-lg" 
+                      id="role"
+                      formControlName="role"
+                      [class.is-invalid]="submitted && f['role'].errors">
+                      <option *ngFor="let role of roles" [value]="role.value">
+                        {{ role.label }}
+                      </option>
+                    </select>
+                    <div *ngIf="submitted && f['role'].errors" class="invalid-feedback">
+                      <i class="bi bi-exclamation-circle me-1"></i>Le rôle est requis
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sécurité et Mot de passe -->
+            <div class="card mb-4">
+              <div class="card-header bg-light">
+                <h6 class="mb-0 text-warning">
+                  <i class="bi bi-shield-lock-fill me-2"></i>Sécurité et Mot de passe
+                </h6>
+              </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <!-- Mot de passe -->
+                  <div class="col-md-6">
+                    <label for="password" class="form-label fw-bold">
+                      <i class="bi bi-lock me-1"></i>Mot de passe *
+                    </label>
+                    <input 
+                      type="password" 
+                      class="form-control form-control-lg" 
+                      id="password"
+                      formControlName="password"
+                      [class.is-invalid]="submitted && f['password'].errors"
+                      placeholder="Minimum 6 caractères">
+                    <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+                      <span *ngIf="f['password'].errors['required']">
+                        <i class="bi bi-exclamation-circle me-1"></i>Le mot de passe est requis
+                      </span>
+                      <span *ngIf="f['password'].errors['minlength']">
+                        <i class="bi bi-exclamation-circle me-1"></i>Minimum 6 caractères
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Confirmer mot de passe -->
+                  <div class="col-md-6">
+                    <label for="confirmPassword" class="form-label fw-bold">
+                      <i class="bi bi-lock-fill me-1"></i>Confirmer le mot de passe *
+                    </label>
+                    <input 
+                      type="password" 
+                      class="form-control form-control-lg" 
+                      id="confirmPassword"
+                      formControlName="confirmPassword"
+                      [class.is-invalid]="submitted && (f['confirmPassword'].errors || userForm.errors?.['passwordMismatch'])"
+                      placeholder="Retapez le mot de passe">
+                    <div *ngIf="submitted && (f['confirmPassword'].errors || userForm.errors?.['passwordMismatch'])" class="invalid-feedback">
+                      <span *ngIf="f['confirmPassword'].errors?.['required']">
+                        <i class="bi bi-exclamation-circle me-1"></i>La confirmation est requise
+                      </span>
+                      <span *ngIf="userForm.errors?.['passwordMismatch']">
+                        <i class="bi bi-exclamation-circle me-1"></i>Les mots de passe ne correspondent pas
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="card">
+              <div class="card-body text-center">
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                  <button 
+                    type="submit" 
+                    class="btn btn-primary btn-lg px-5 me-md-2"
+                    [disabled]="submitted && userForm.invalid">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Créer l'utilisateur
+                  </button>
+                  <button 
+                    type="button" 
+                    class="btn btn-outline-secondary btn-lg px-5" 
+                    (click)="onCancel()">
+                    <i class="bi bi-x-circle me-2"></i>
+                    Annuler
+                  </button>
+                </div>
+                <small class="text-muted mt-3 d-block">
+                  <i class="bi bi-info-circle me-1"></i>
+                  Tous les champs marqués d'un * sont obligatoires
+                </small>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

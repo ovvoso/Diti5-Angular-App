@@ -1,0 +1,146 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h3><i class="bi bi-person-badge me-2"></i>Détails de l'Utilisateur</h3>
+      <div>
+        <button class="btn btn-warning btn-sm me-2" (click)="editUser()" *ngIf="!loading && !error">
+          <i class="bi bi-pencil me-1"></i> Modifier
+        </button>
+        <button class="btn btn-danger btn-sm me-2" (click)="deleteUser()" *ngIf="!loading && !error">
+          <i class="bi bi-trash me-1"></i> Supprimer
+        </button>
+        <button class="btn btn-secondary btn-sm" (click)="goBack()">
+          <i class="bi bi-arrow-left me-1"></i> Retour
+        </button>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <!-- Chargement -->
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+        <p class="mt-3 text-muted">Chargement des informations...</p>
+      </div>
+
+      <!-- Erreur -->
+      <div *ngIf="error" class="alert alert-danger d-flex align-items-center" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        {{ error }}
+      </div>
+
+      <!-- Détails -->
+      <div *ngIf="!loading && !error">
+        <!-- Informations personnelles -->
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <div class="card border-left-primary h-100" style="border-left: 4px solid #007bff;">
+              <div class="card-body">
+                <h6 class="card-title text-primary mb-3">
+                  <i class="bi bi-person-fill me-2"></i>Informations personnelles
+                </h6>
+                
+                <div class="mb-3">
+                  <label class="text-muted small fw-bold">ID UTILISATEUR</label>
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-hash text-secondary me-2"></i>
+                    <span class="badge bg-light text-dark fs-6">#{{ user.id }}</span>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="text-muted small fw-bold">CIVILITÉ</label>
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-person-circle text-secondary me-2"></i>
+                    <span>{{ user.title }}</span>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="text-muted small fw-bold">NOM COMPLET</label>
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-person-badge text-secondary me-2"></i>
+                    <span class="fw-bold">{{ user.firstName }} {{ user.lastName }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card border-left-success h-100" style="border-left: 4px solid #28a745;">
+              <div class="card-body">
+                <h6 class="card-title text-success mb-3">
+                  <i class="bi bi-envelope-fill me-2"></i>Contact & Accès
+                </h6>
+                
+                <div class="mb-3">
+                  <label class="text-muted small fw-bold">ADRESSE EMAIL</label>
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-envelope text-secondary me-2"></i>
+                    <a href="mailto:{{ user.email }}" class="text-decoration-none">
+                      {{ user.email }}
+                    </a>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="text-muted small fw-bold">NIVEAU D'ACCÈS</label>
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-shield-check text-secondary me-2"></i>
+                    <span 
+                      class="badge fs-6 px-3 py-2" 
+                      [class.bg-danger]="user.role === Role.Admin"
+                      [class.bg-primary]="user.role === Role.User">
+                      <i class="bi bi-star-fill me-1" *ngIf="user.role === Role.Admin"></i>
+                      <i class="bi bi-person-fill me-1" *ngIf="user.role === Role.User"></i>
+                      {{ getRoleName(user.role) }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistiques ou informations supplémentaires -->
+        <div class="row">
+          <div class="col-12">
+            <div class="card bg-light">
+              <div class="card-body text-center py-3">
+                <div class="row">
+                  <div class="col-4">
+                    <div class="border-end">
+                      <i class="bi bi-calendar-date text-info fs-4"></i>
+                      <div class="mt-1">
+                        <small class="text-muted">Membre depuis</small>
+                        <div class="fw-bold">{{ user.role === Role.Admin ? 'Administrateur' : 'Utilisateur Standard' }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="border-end">
+                      <i class="bi bi-check-circle text-success fs-4"></i>
+                      <div class="mt-1">
+                        <small class="text-muted">Statut</small>
+                        <div class="fw-bold text-success">Actif</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <i class="bi bi-gear text-warning fs-4"></i>
+                    <div class="mt-1">
+                      <small class="text-muted">Permissions</small>
+                      <div class="fw-bold">{{ user.role === Role.Admin ? 'Complètes' : 'Limitées' }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

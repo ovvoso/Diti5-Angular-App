@@ -1,0 +1,114 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-lg">
+        <div class="card-header bg-gradient text-white text-center py-4" 
+             style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+          <div class="mb-2">
+            <i class="bi bi-pencil-square display-4"></i>
+          </div>
+          <h3 class="mb-1">Modifier l'Utilisateur</h3>
+          <p class="mb-0 opacity-75">Mise à jour des informations</p>
+        </div>
+
+        <div class="card-body p-4">
+          <!-- Chargement -->
+          <div *ngIf="loading" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+              <span class="visually-hidden">Chargement...</span>
+            </div>
+            <p class="mt-3 text-muted">Chargement des informations...</p>
+          </div>
+
+          <!-- Message d'erreur -->
+          <div *ngIf="error" class="alert alert-danger d-flex align-items-center mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            {{ error }}
+          </div>
+
+          <!-- Formulaire -->
+          <form *ngIf="!loading" [formGroup]="userForm" (ngSubmit)="onSubmit()">
+            <!-- Informations personnelles -->
+            <div class="card mb-4">
+              <div class="card-header bg-light">
+                <h6 class="mb-0 text-primary">
+                  <i class="bi bi-person-fill me-2"></i>Informations personnelles
+                </h6>
+              </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <!-- Titre -->
+                  <div class="col-md-6">
+                    <label for="title" class="form-label fw-bold">
+                      <i class="bi bi-person-circle me-1"></i>Titre *
+                    </label>
+                    <input 
+                      type="text" 
+                      class="form-control form-control-lg" 
+                      id="title"
+                      formControlName="title"
+              [class.is-invalid]="submitted && f['title'].errors">
+            <div *ngIf="submitted && f['title'].errors" class="invalid-feedback">
+              Le titre est requis
+            </div>
+          </div>
+
+          <!-- Prénom -->
+          <div class="col-md-6">
+            <label for="firstName" class="form-label">Prénom *</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="firstName"
+              formControlName="firstName"
+              [class.is-invalid]="submitted && f['firstName'].errors">
+            <div *ngIf="submitted && f['firstName'].errors" class="invalid-feedback">
+              Le prénom est requis
+            </div>
+          </div>
+
+          <!-- Nom -->
+          <div class="col-md-6">
+            <label for="lastName" class="form-label">Nom *</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="lastName"
+              formControlName="lastName"
+              [class.is-invalid]="submitted && f['lastName'].errors">
+            <div *ngIf="submitted && f['lastName'].errors" class="invalid-feedback">
+              Le nom est requis
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="col-md-6">
+            <label for="email" class="form-label">Email *</label>
+            <input 
+              type="email" 
+              class="form-control" 
+              id="email"
+              formControlName="email"
+              [class.is-invalid]="submitted && f['email'].errors">
+            <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+              <span *ngIf="f['email'].errors['required']">L'email est requis</span>
+              <span *ngIf="f['email'].errors['email']">Format invalide</span>
+            </div>
+          </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boutons -->
+        <div class="mt-4">
+          <button type="submit" class="btn btn-warning me-2">
+            <i class="bi bi-check-circle me-1"></i> Modifier
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="onCancel()">
+            <i class="bi bi-x-circle me-1"></i> Annuler
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
