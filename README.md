@@ -391,7 +391,7 @@ Ce projet est sous licence **MIT**. Voir le fichier [LICENSE](LICENSE) pour plus
 
 ## 👨‍💻 Auteur
 
-**[Votre Nom]** - Développeur Full-Stack
+**[Thierno Maadjou Sow]** - Développeur Full-Stack
 - GitHub: [@ovvoso](https://github.com/ovvoso)
 <!-- - LinkedIn: [Votre Profil](https://linkedin.com/in/votre-profil) -->
 - Email: thiernomaadjous@gmail.com
